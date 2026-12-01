@@ -67,3 +67,19 @@ jobs:
       - name: Execution des tests unitaire
         run: mvn test
        
+  deploy:
+    name: Deploy Application
+    runs-on: ubuntu-24.04
+    needs: [build,test]
+    steps:
+      - name: Download a Build Artifact
+        uses: actions/download-artifact@v8.0.2
+        with:
+          # Name of the artifact to download. If unspecified, all artifacts for the run are downloaded.
+          name: helloworld-${{env.DEPLOY_ENV}}
+          # Destination path. Supports basic tilde expansion. Defaults to $GITHUB_WORKSPACE
+          path: ./artifact
+      - name: Simulation du déploiment
+        run: 
+          echo "Déploiment de helloworld vers l'environnement $DEPOLY_ENV"
+          ls -l ./artifact
